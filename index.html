@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ca" data-tema="fosc">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sergio Chinchilla Córdoba, investigador i professor</title>
+  <meta name="description" content="Investigador predoctoral al GILab i professor associat a la Universitat de Girona. Entorns gràfics interactius, jocs seriosos i plataformes d'aprenentatge per a l'educació i la salut.">
+  <link rel="canonical" href="https://sergio-chinchilla.github.io/resume/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Sergio Chinchilla Córdoba">
+  <meta property="og:description" content="Investigador predoctoral i professor associat. GILab, Universitat de Girona.">
+  <meta property="og:url" content="https://sergio-chinchilla.github.io/resume/">
+  <meta property="og:image" content="https://sergio-chinchilla.github.io/resume/img/portada.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#071121">
+  <link rel="icon" href="img/icona.svg" type="image/svg+xml">
+  <script>
+    // Idioma i tema abans de pintar, per evitar salts
+    (function (d) {
+      var g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+      var ok = ['ca', 'es', 'en'], l = new URLSearchParams(location.search).get('lang') || g('idioma');
+      d.lang = ok.indexOf(l) >= 0 ? l : 'ca'; // català per defecte
+      if (g('tema') === 'clar') d.dataset.tema = 'clar';
+    })(document.documentElement);
+  </script>
+  <link rel="preload" href="fonts/brygada-1918-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/web.css">
+  <!-- Scripts clàssics, no mòduls: així la web també funciona obrint el fitxer amb doble clic -->
+  <script defer src="js/gravat.js"></script>
+  <script defer src="js/web.js"></script>
+</head>
+<!-- Cada text traduïble té tres <span class="t" lang="..."> seguits: ca, es, en. Vegeu CLAUDE.md. -->
+<body>
+  <a class="salta" href="#contingut"><span class="t" lang="ca">Salta al contingut</span><span class="t" lang="es">Saltar al contenido</span><span class="t" lang="en">Skip to content</span></a>
+  <canvas id="fons" aria-hidden="true"></canvas>
+
+  <header class="dock">
+    <nav aria-label="Menú">
+      <ul class="menu">
+        <li><a class="peca" href="#publicacions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.5c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7V4.8C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg><span class="etiqueta"><span class="t" lang="ca">Publicacions</span><span class="t" lang="es">Publicaciones</span><span class="t" lang="en">Publications</span></span></a></li>
+        <li><a class="peca" href="#recerca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v6L5 18.3A1.5 1.5 0 0 0 6.3 20.5h11.4a1.5 1.5 0 0 0 1.3-2.2L13.5 9.5v-6M7.7 14.5h8.6"/></svg><span class="etiqueta"><span class="t" lang="ca">Recerca</span><span class="t" lang="es">Investigación</span><span class="t" lang="en">Research</span></span></a></li>
+        <li><a class="peca" href="#docencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h17v11h-17zM12 15.5v2M8 20.5l4-3 4 3M7.5 12l3-3.5 2.5 2 3.5-3"/></svg><span class="etiqueta"><span class="t" lang="ca">Docència</span><span class="t" lang="es">Docencia</span><span class="t" lang="en">Teaching</span></span></a></li>
+        <li><a class="peca" href="#projectes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7h9a5 5 0 0 1 4.8 4l.8 4.5a2.4 2.4 0 0 1-4.3 1.7L16 15H8l-1.8 2.2a2.4 2.4 0 0 1-4.3-1.7l.8-4.5A5 5 0 0 1 7.5 7zM8 9.5v3M6.5 11h3M15 12.2h.01M17 10h.01"/></svg><span class="etiqueta"><span class="t" lang="ca">Projectes</span><span class="t" lang="es">Proyectos</span><span class="t" lang="en">Projects</span></span></a></li>
+        <li><a class="peca" href="#formacio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 1.5 9.5 12 14.5l10.5-5zM6 12v5c3 2.7 9 2.7 12 0v-5M22.5 9.5v6"/></svg><span class="etiqueta"><span class="t" lang="ca">Formació</span><span class="t" lang="es">Formación</span><span class="t" lang="en">Education</span></span></a></li>
+        <li><a class="peca" href="#contacte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3 6.5l9 6.5 9-6.5"/></svg><span class="etiqueta"><span class="t" lang="ca">Contacte</span><span class="t" lang="es">Contacto</span><span class="t" lang="en">Contact</span></span></a></li>
+      </ul>
+    </nav>
+    <div class="eines">
+      <button class="peca" type="button" data-idioma="ca" aria-pressed="true"><span aria-hidden="true">Ca</span><span class="amagat" lang="ca">Català</span></button>
+      <button class="peca" type="button" data-idioma="es" aria-pressed="false"><span aria-hidden="true">Es</span><span class="amagat" lang="es">Castellano</span></button>
+      <button class="peca" type="button" data-idioma="en" aria-pressed="false"><span aria-hidden="true">En</span><span class="amagat" lang="en">English</span></button>
+      <button class="peca" type="button" id="tema" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+        <span class="amagat"><span class="t" lang="ca">Mode clar</span><span class="t" lang="es">Modo claro</span><span class="t" lang="en">Light mode</span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contingut">
+    <section class="portada" data-forma="0">
+      <h1>Sergio Chinchilla Córdoba</h1>
+      <div class="presenta">
+        <div class="targeta">
+          <img src="foto.png" width="237" height="315" alt="Sergio Chinchilla">
+          <ul>
+              <li><a href="https://orcid.org/0009-0005-9986-6078">ORCID</a></li>
+              <li><a href="https://linkedin.com/in/schinchillac">LinkedIn</a></li>
+              <li><a href="https://sergiochinchilla.itch.io/">itch.io</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="carrec"><span class="t" lang="ca">Investigador predoctoral i professor associat al GILab, Universitat de Girona</span><span class="t" lang="es">Investigador predoctoral y profesor asociado en el GILab, Universitat de Girona</span><span class="t" lang="en">Predoctoral researcher and adjunct lecturer at GILab, University of Girona</span></p>
+          <p class="perfil"><span class="t" lang="ca">Enginyer de programari i investigador especialitzat en entorns gràfics interactius, jocs seriosos i plataformes d'aprenentatge i entrenament virtual per a l'educació i la salut. Experiència en desenvolupament web full-stack, motors de videojocs (Unity), visualització d'imatge mèdica en C++ i anàlisi estadística d'estudis amb usuaris.</span><span class="t" lang="es">Ingeniero de software e investigador especializado en entornos gráficos interactivos, juegos serios y plataformas de aprendizaje y entrenamiento virtual para la educación y la salud. Experiencia en desarrollo web full-stack, motores de videojuegos (Unity), visualización de imagen médica en C++ y análisis estadístico de estudios con usuarios.</span><span class="t" lang="en">Software engineer and researcher specialising in interactive graphics environments, serious games, and virtual learning and training platforms for education and health. Experienced in full-stack web development, game engines (Unity), medical image visualisation in C++ and statistical analysis of user studies.</span></p>
+          <div class="accions">
+            <!-- Un enllaç per idioma: es baixa el PDF de l'idioma de la pàgina -->
+            <a class="boto t" lang="ca" href="CV_SergioChinchilla_CA.pdf" download>Descarrega el CV en PDF</a><a class="boto t" lang="es" href="CV_SergioChinchilla_ES.pdf" download>Descarga el CV en PDF</a><a class="boto t" lang="en" href="CV_SergioChinchilla_EN.pdf" download>Download CV as PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- L'objecte 3D: es dibuixa al canvas, a sobre de .objecte. Cada secció tria la forma amb data-forma. -->
+    <aside class="escenari">
+      <div class="quiet">
+        <div class="objecte" aria-hidden="true"></div>
+        <div class="controls">
+          <button type="button" class="atzar"><span class="t" lang="ca">Clica’m!</span><span class="t" lang="es">¡Clícame!</span><span class="t" lang="en">Click me!</span></button>
+          <button type="button" class="pausa" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="atura" d="M8 5v14M16 5v14"/><path class="segueix" d="M8 5l11 7-11 7z"/></svg>
+            <span class="amagat"><span class="t" lang="ca">Atura el moviment</span><span class="t" lang="es">Detén el movimiento</span><span class="t" lang="en">Stop motion</span></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- PUBLICACIONS: afegiu-ne de noves a dalt, copiant un <li> sencer -->
+    <section id="publicacions" data-forma="1">
+      <h2><span class="t" lang="ca">Publicacions</span><span class="t" lang="es">Publicaciones</span><span class="t" lang="en">Publications</span></h2>
+      <ol class="publicacions">
+        <li class="filet">
+          <div>
+            <h3 lang="en">A pilot study on the use of the digital platform SAPIENS as a visual learning and self-assessment tool in first-year undergraduate anatomy education</h3>
+            <p class="autors">P. Xiberta, <b>S. Chinchilla</b>, A. Carrera, F. Reina, A. Julià, M. Ruiz, M. Vila, I. Boada</p>
+          </div>
+          <p><cite class="on" lang="en">Anatomical Sciences Education</cite> <span class="estat"><span class="t" lang="ca">En segona revisió</span><span class="t" lang="es">En segunda revisión</span><span class="t" lang="en">Under second review</span></span></p>
+        </li>
+        <li class="filet">
+          <div>
+            <h3 lang="en">From Knowledge to Gameplay: A Traceable AI-Assisted Authoring Framework</h3>
+            <p class="autors">I. Boada, C. Constans, A. Batlle, <b>S. Chinchilla</b>, I. Martin</p>
+          </div>
+          <p><cite class="on" lang="en">International Journal of Serious Games</cite> <span class="estat"><span class="t" lang="ca">En segona revisió</span><span class="t" lang="es">En segunda revisión</span><span class="t" lang="en">Under second review</span></span></p>
+        </li>
+        <li class="filet">
+          <div>
+            <h3 lang="en">Interaction-centric design for authoring and managing rich graphical content in online learning</h3>
+            <p class="autors">P. Xiberta, J. Conesa, <b>S. Chinchilla</b>, A. Julià, I. Boada</p>
+          </div>
+          <p><cite class="on" lang="en">Education and Information Technologies</cite> <span class="estat"><span class="t" lang="ca">Enviat</span><span class="t" lang="es">Enviado</span><span class="t" lang="en">Submitted</span></span></p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="recerca" data-forma="2">
+      <h2><span class="t" lang="ca">Recerca</span><span class="t" lang="es">Investigación</span><span class="t" lang="en">Research</span></h2>
+      <div class="dues">
+        <ol>
+          <li class="filet entrada">
+            <p class="dates"><span class="t" lang="ca">11/2023 – actualitat</span><span class="t" lang="es">11/2023 – actualidad</span><span class="t" lang="en">11/2023 – present</span></p>
+            <div>
+              <h3><span class="t" lang="ca">Personal investigador</span><span class="t" lang="es">Personal investigador</span><span class="t" lang="en">Research staff</span></h3>
+              <p class="lloc"><span class="t" lang="ca">GILab, Universitat de Girona</span><span class="t" lang="es">GILab, Universitat de Girona</span><span class="t" lang="en">GILab, University of Girona</span></p>
+              <p class="punts"><span class="t" lang="ca">Contractat a càrrec de diversos projectes, convenis i contractes de recerca.</span><span class="t" lang="es">Contratado a cargo de diversos proyectos, convenios y contratos de investigación.</span><span class="t" lang="en">Employed through several research projects, agreements and contracts.</span></p>
+              <ul class="punts">
+              <li><span class="t" lang="ca">Desenvolupament full-stack de plataformes web d'aprenentatge visual i autoavaluació (SAPIENS, educació en anatomia).</span><span class="t" lang="es">Desarrollo full-stack de plataformas web de aprendizaje visual y autoevaluación (SAPIENS, educación en anatomía).</span><span class="t" lang="en">Full-stack development of web platforms for visual learning and self-assessment (SAPIENS, anatomy education).</span></li>
+              <li><span class="t" lang="ca">Aplicacions i jocs seriosos amb Unity.</span><span class="t" lang="es">Aplicaciones y juegos serios con Unity.</span><span class="t" lang="en">Applications and serious games with Unity.</span></li>
+              <li><span class="t" lang="ca">Visualització d'imatge mèdica en C++.</span><span class="t" lang="es">Visualización de imagen médica en C++.</span><span class="t" lang="en">Medical image visualisation in C++.</span></li>
+              <li><span class="t" lang="ca">Estudis pilot amb usuaris i anàlisi estadística amb R.</span><span class="t" lang="es">Estudios piloto con usuarios y análisis estadístico con R.</span><span class="t" lang="en">Pilot user studies and statistical analysis with R.</span></li>
+              </ul>
+            </div>
+          </li>
+          <li class="filet entrada">
+            <p class="dates">07/2022 – 09/2023</p>
+            <div>
+              <h3><span class="t" lang="ca">Estudiant en pràctiques</span><span class="t" lang="es">Estudiante en prácticas</span><span class="t" lang="en">Intern</span></h3>
+              <p class="lloc"><span class="t" lang="ca">GILab, Universitat de Girona</span><span class="t" lang="es">GILab, Universitat de Girona</span><span class="t" lang="en">GILab, University of Girona</span></p>
+            </div>
+          </li>
+          <li class="filet entrada">
+            <p class="dates">12/2022 – 06/2023</p>
+            <div>
+              <h3><span class="t" lang="ca">Beca de col·laboració departamental</span><span class="t" lang="es">Beca de colaboración departamental</span><span class="t" lang="en">Departmental collaboration grant</span></h3>
+              <p class="lloc"><span class="t" lang="ca">Universitat de Girona</span><span class="t" lang="es">Universitat de Girona</span><span class="t" lang="en">University of Girona</span></p>
+            </div>
+          </li>
+        </ol>
+        <div class="linies">
+          <h3><span class="t" lang="ca">Línies de recerca</span><span class="t" lang="es">Líneas de investigación</span><span class="t" lang="en">Research lines</span></h3>
+          <ul>
+            <li class="filet"><span class="t" lang="ca">Entorns gràfics centrats en la interacció</span><span class="t" lang="es">Entornos gráficos centrados en la interacción</span><span class="t" lang="en">Interaction-centric graphics environments</span></li>
+            <li class="filet"><span class="t" lang="ca">Jocs seriosos i gamificació</span><span class="t" lang="es">Juegos serios y gamificación</span><span class="t" lang="en">Serious games and gamification</span></li>
+            <li class="filet"><span class="t" lang="ca">Autoria assistida per IA</span><span class="t" lang="es">Autoría asistida por IA</span><span class="t" lang="en">AI-assisted authoring</span></li>
+            <li class="filet"><span class="t" lang="ca">Educació i rehabilitació</span><span class="t" lang="es">Educación y rehabilitación</span><span class="t" lang="en">Education and rehabilitation</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="docencia" data-forma="3">
+      <h2><span class="t" lang="ca">Docència</span><span class="t" lang="es">Docencia</span><span class="t" lang="en">Teaching</span></h2>
+      <p class="entradeta"><span class="t" lang="ca">Professor associat a la Universitat de Girona des del febrer de 2024. També dirigeixo Treballs de Final de Grau.</span><span class="t" lang="es">Profesor asociado en la Universitat de Girona desde febrero de 2024. También dirijo Trabajos de Fin de Grado.</span><span class="t" lang="en">Adjunct lecturer at the University of Girona since February 2024. I also supervise bachelor's theses.</span></p>
+      <ul class="assignatures">
+        <li class="filet"><h3><span class="t" lang="ca">Síntesi d'Imatges Expressives</span><span class="t" lang="es">Síntesis de Imágenes Expresivas</span><span class="t" lang="en">Expressive Image Synthesis</span></h3><p><span class="t" lang="ca">Teoria i pràctiques. Shaders a Unity.</span><span class="t" lang="es">Teoría y prácticas. Shaders en Unity.</span><span class="t" lang="en">Lectures and labs. Shaders in Unity.</span></p></li>
+        <li class="filet"><h3><span class="t" lang="ca">Multimèdia i Interfícies d'Usuari</span><span class="t" lang="es">Multimedia e Interfaces de Usuario</span><span class="t" lang="en">Multimedia and User Interfaces</span></h3><p><span class="t" lang="ca">Pràctiques. UX, Figma i web.</span><span class="t" lang="es">Prácticas. UX, Figma y web.</span><span class="t" lang="en">Labs. UX, Figma and web.</span></p></li>
+        <li class="filet"><h3><span class="t" lang="ca">Enginyeria del Software I</span><span class="t" lang="es">Ingeniería del Software I</span><span class="t" lang="en">Software Engineering I</span></h3><p><span class="t" lang="ca">Pràctiques. Modelatge amb UML.</span><span class="t" lang="es">Prácticas. Modelado con UML.</span><span class="t" lang="en">Labs. Modelling with UML.</span></p></li>
+      </ul>
+    </section>
+
+    <!-- PROJECTES: afegiu-ne copiant un <li> sencer -->
+    <section id="projectes" data-forma="4">
+      <h2><span class="t" lang="ca">Projectes</span><span class="t" lang="es">Proyectos</span><span class="t" lang="en">Projects</span></h2>
+      <ul class="projectes">
+        <li class="filet">
+          <h3>SAPIENS</h3>
+          <p><span class="t" lang="ca">Plataforma web d'aprenentatge visual i autoavaluació per a l'educació en anatomia, desenvolupada al GILab.</span><span class="t" lang="es">Plataforma web de aprendizaje visual y autoevaluación para la educación en anatomía, desarrollada en el GILab.</span><span class="t" lang="en">Web platform for visual learning and self-assessment in anatomy education, developed at GILab.</span></p>
+        </li>
+        <li class="filet">
+          <h3><span class="t" lang="ca">Videojocs</span><span class="t" lang="es">Videojuegos</span><span class="t" lang="en">Video games</span></h3>
+          <p><span class="t" lang="ca">Els meus jocs es poden trobar a itch.io.</span><span class="t" lang="es">Mis juegos se pueden encontrar en itch.io.</span><span class="t" lang="en">You can find my games on itch.io.</span></p>
+          <p><a href="https://sergiochinchilla.itch.io/">sergiochinchilla.itch.io</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="formacio" data-forma="5">
+      <h2><span class="t" lang="ca">Formació</span><span class="t" lang="es">Formación</span><span class="t" lang="en">Education</span></h2>
+      <div class="dues">
+        <ol>
+          <li class="filet entrada">
+            <p class="dates">2024 – 2026</p>
+            <div>
+              <h3><span class="t" lang="ca">Màster en Disseny i Programació de Videojocs</span><span class="t" lang="es">Máster en Diseño y Programación de Videojuegos</span><span class="t" lang="en">Master's in Video Game Design and Programming</span></h3>
+              <p class="lloc">Universitat Oberta de Catalunya (UOC)</p>
+              <p class="notes"><span><strong><span class="t" lang="ca">9,16</span><span class="t" lang="es">9,16</span><span class="t" lang="en">9.16</span></strong> <span class="t" lang="ca">nota mitjana sobre 10</span><span class="t" lang="es">nota media sobre 10</span><span class="t" lang="en">average mark out of 10</span></span> <span><span class="t" lang="ca">7 de 9 assignatures amb excel·lent (2 matrícules d'honor)</span><span class="t" lang="es">7 de 9 asignaturas con sobresaliente (2 matrículas de honor)</span><span class="t" lang="en">Top grade in 7 of 9 courses (2 with honours)</span></span></p>
+            </div>
+          </li>
+          <li class="filet entrada">
+            <p class="dates">2019 – 2023</p>
+            <div>
+              <h3><span class="t" lang="ca">Grau en Disseny i Desenvolupament de Videojocs</span><span class="t" lang="es">Grado en Diseño y Desarrollo de Videojuegos</span><span class="t" lang="en">Bachelor's in Video Game Design and Development</span></h3>
+              <p class="lloc"><span class="t" lang="ca">Universitat de Girona (UdG)</span><span class="t" lang="es">Universitat de Girona (UdG)</span><span class="t" lang="en">University of Girona (UdG)</span></p>
+              <p class="notes"><span><strong><span class="t" lang="ca">8,98</span><span class="t" lang="es">8,98</span><span class="t" lang="en">8.98</span></strong> <span class="t" lang="ca">nota mitjana sobre 10</span><span class="t" lang="es">nota media sobre 10</span><span class="t" lang="en">average mark out of 10</span></span> <span><span class="t" lang="ca">23 excel·lents (9 matrícules d'honor)</span><span class="t" lang="es">23 sobresalientes (9 matrículas de honor)</span><span class="t" lang="en">Top grade in 23 courses (9 with honours)</span></span></p>
+            </div>
+          </li>
+        </ol>
+        <div class="linies">
+          <h3><span class="t" lang="ca">Premis</span><span class="t" lang="es">Premios</span><span class="t" lang="en">Awards</span></h3>
+          <ul class="premis">
+            <li class="filet"><span class="t" lang="ca">Premi Extraordinari de Grau</span><span class="t" lang="es">Premio Extraordinario de Grado</span><span class="t" lang="en">Extraordinary Degree Award</span><p class="nota"><span class="t" lang="ca">Promoció 2022–23, UdG</span><span class="t" lang="es">Promoción 2022–23, UdG</span><span class="t" lang="en">Class of 2022–23, UdG</span></p></li>
+            <li class="filet"><span class="t" lang="ca">Premis Talent (3a edició)</span><span class="t" lang="es">Premios Talent (3.ª edición)</span><span class="t" lang="en">Talent Awards (3rd edition)</span><p class="nota"><span class="t" lang="ca">Millor nota d'accés al grau, UdG</span><span class="t" lang="es">Mejor nota de acceso al grado, UdG</span><span class="t" lang="en">Highest admission mark for the degree, UdG</span></p></li>
+          </ul>
+        </div>
+      </div>
+      <div class="competencies">
+        <h3 class="subtitol"><span class="t" lang="ca">Competències</span><span class="t" lang="es">Competencias</span><span class="t" lang="en">Skills</span></h3>
+        <dl>
+          <div class="filet"><dt><span class="t" lang="ca">Llenguatges</span><span class="t" lang="es">Lenguajes</span><span class="t" lang="en">Languages</span></dt><dd>C++, C#, R, JavaScript, HTML/CSS</dd></div>
+          <div class="filet"><dt><span class="t" lang="ca">Motors i gràfics</span><span class="t" lang="es">Motores y gráficos</span><span class="t" lang="en">Engines and graphics</span></dt><dd>Unity, Godot, shaders, <span class="t" lang="ca">imatge mèdica</span><span class="t" lang="es">imagen médica</span><span class="t" lang="en">medical imaging</span></dd></div>
+          <div class="filet"><dt><span class="t" lang="ca">Disseny i enginyeria</span><span class="t" lang="es">Diseño e ingeniería</span><span class="t" lang="en">Design and engineering</span></dt><dd>Full-stack, game design, UX/UI, Figma, UML, LaTeX</dd></div>
+          <div class="filet"><dt><span class="t" lang="ca">IA aplicada al desenvolupament</span><span class="t" lang="es">IA aplicada al desarrollo</span><span class="t" lang="en">AI-assisted development</span></dt><dd>Claude Code, <span class="t" lang="ca">gestió d'agents</span><span class="t" lang="es">gestión de agentes</span><span class="t" lang="en">agent management</span></dd></div>
+          <div class="filet"><dt><span class="t" lang="ca">Idiomes</span><span class="t" lang="es">Idiomas</span><span class="t" lang="en">Spoken languages</span></dt><dd><span class="t" lang="ca">Català i castellà (natiu), anglès (intermedi), francès (bàsic)</span><span class="t" lang="es">Catalán y castellano (nativo), inglés (intermedio), francés (básico)</span><span class="t" lang="en">Catalan and Spanish (native), English (intermediate), French (basic)</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contacte" data-forma="6">
+      <h2><span class="t" lang="ca">Contacte</span><span class="t" lang="es">Contacto</span><span class="t" lang="en">Contact</span></h2>
+      <p><a class="correu" href="mailto:sergio.chinchilla@udg.edu">sergio.chinchilla@udg.edu</a></p>
+      <ul class="xarxes">
+              <li><a href="https://orcid.org/0009-0005-9986-6078">ORCID</a></li>
+              <li><a href="https://linkedin.com/in/schinchillac">LinkedIn</a></li>
+              <li><a href="https://sergiochinchilla.itch.io/">itch.io</a></li>
+      </ul>
+      <a class="boto t" lang="ca" href="CV_SergioChinchilla_CA.pdf" download>Descarrega el CV en PDF</a><a class="boto t" lang="es" href="CV_SergioChinchilla_ES.pdf" download>Descarga el CV en PDF</a><a class="boto t" lang="en" href="CV_SergioChinchilla_EN.pdf" download>Download CV as PDF</a>
+    </section>
+  </main>
+</body>
+</html>

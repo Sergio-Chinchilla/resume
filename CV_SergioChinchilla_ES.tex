@@ -1,0 +1,169 @@
+% =====================================================================
+%  CV - Sergio Chinchilla Córdoba  ·  PROPOSTA C: capçalera de color
+%  Banda superior amb foto i contacte; a sota, columna principal ample i
+%  columna lateral estreta a la dreta. Compilar amb pdfLaTeX (foto.png).
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[a4paper,left=1.3cm,right=1.3cm,top=4.7cm,bottom=1.1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{paracol}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{band}{HTML}{1F3A5F}
+\definecolor{accent}{HTML}{2E6DA4}
+\definecolor{textgray}{HTML}{2B2B2B}
+\definecolor{lightgray}{HTML}{6E6E6E}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\JustifyingParindent}{0pt}
+\setlength{\RaggedRightParindent}{0pt}
+\emergencystretch=3em
+\setlength{\columnsep}{0.8cm}
+\columnratio{0.68}
+\color{textgray}
+
+\newcommand{\mainsection}[1]{%
+  \vspace{8pt}{\large\bfseries\color{band}\MakeUppercase{#1}}\par
+  \vspace{1pt}{\color{accent}\rule{\linewidth}{1pt}}\par\vspace{4pt}}
+\newcommand{\sidesection}[1]{%
+  \vspace{8pt}{\bfseries\color{band}\MakeUppercase{#1}}\par
+  \vspace{1pt}{\color{accent}\rule{\linewidth}{1pt}}\par\vspace{4pt}}
+
+% \entry{Títol}{Dates}{Institució}{Descripció}
+\newcommand{\entry}[4]{%
+  {\bfseries #1}\hfill{\small\color{accent}#2}\par
+  {\small\itshape\color{lightgray}#3}\par
+  \ifx\relax#4\relax\else\vspace{1pt}{\small #4}\par\fi
+  \vspace{4pt}}
+\newcommand{\pub}[4]{\item {\small #1. \textbf{#2}. \textit{#3}. {\color{accent}#4}.}}
+\newcommand{\skillrow}[2]{{\small\bfseries #1}\hfill{\small #2}\par\vspace{1pt}}
+% Etiqueta de competència (chip)
+\newcommand{\tag}[1]{\tikz[baseline=(t.base)]\node[fill=accent!12,text=band,rounded corners=2pt,
+  inner xsep=3pt,inner ysep=1.5pt,font=\footnotesize](t){#1};}
+
+\setlist[itemize]{leftmargin=1em,itemsep=0pt,topsep=1pt,label={\color{accent}\textbullet}}
+
+\hyphenation{SAPIENS Information} % paraules que no s'han de partir
+\begin{document}
+
+% ---------------- Banda superior ----------------
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[band] (current page.north west) rectangle ([yshift=-4.2cm]current page.north east);
+  \begin{scope}
+    \clip ([xshift=2.9cm,yshift=-2.1cm]current page.north west) circle (1.55cm);
+    \node at ([xshift=2.9cm,yshift=-2.25cm]current page.north west)
+      {\includegraphics[width=3.3cm]{foto.png}};
+  \end{scope}
+  \draw[white,line width=1.5pt] ([xshift=2.9cm,yshift=-2.1cm]current page.north west) circle (1.55cm);
+  \node[anchor=north west,text=white,align=left,text width=11cm]
+    at ([xshift=5.2cm,yshift=-0.9cm]current page.north west)
+    {{\fontsize{24}{28}\selectfont\bfseries Sergio Chinchilla Córdoba}\\[4pt]
+     {\large Investigador predoctoral y profesor asociado}\\[2pt]
+     {\small GILab · Universitat de Girona}\\[8pt]
+     {\small
+      \href{mailto:sergio.chinchilla@udg.edu}{sergio.chinchilla@udg.edu} \quad
+      ORCID \href{https://orcid.org/0009-0005-9986-6078}{0009-0005-9986-6078}\\[1pt]
+      \href{https://linkedin.com/in/schinchillac}{linkedin.com/in/schinchillac} \quad
+      \href{https://sergiochinchilla.itch.io/}{sergiochinchilla.itch.io}}};
+\end{tikzpicture}
+
+\begin{paracol}{2}
+\justifying
+% ================= COLUMNA PRINCIPAL =================
+\mainsection{Perfil}
+{\small Ingeniero de software e investigador especializado en entornos gráficos interactivos,
+juegos serios y plataformas de aprendizaje y entrenamiento virtual para la educación y la salud.
+Experiencia en desarrollo web full-stack, motores de videojuegos (Unity), visualización
+de imagen médica en C++ y análisis estadístico de estudios con usuarios.\par}
+
+\mainsection{Experiencia en investigación}
+\entry{Personal investigador}{11/2023 -- actualidad}{GILab, Universitat de Girona}
+  {Contratado a cargo de diversos proyectos, convenios y contratos de investigación.
+   \begin{itemize}
+     \item Desarrollo full-stack de plataformas web de aprendizaje visual y
+           autoevaluación (SAPIENS, educación en anatomía).
+     \item Aplicaciones y juegos serios con Unity.
+     \item Visualización de imagen médica en C++.
+     \item Estudios piloto con usuarios y análisis estadístico con R.
+   \end{itemize}}
+\entry{Estudiante en prácticas}{07/2022 -- 09/2023}{GILab, Universitat de Girona}{}
+\entry{Beca de colaboración departamental}{12/2022 -- 06/2023}{Universitat de Girona}{}
+
+\mainsection{Publicaciones}
+\begin{itemize}
+  \pub{P. Xiberta, \textbf{S. Chinchilla}, A. Carrera, F. Reina, A. Julià, M. Ruiz, M. Vila, I. Boada}
+      {A pilot study on the use of the digital platform SAPIENS as a visual learning and
+       self-assessment tool in first-year undergraduate anatomy education}
+      {Anatomical Sciences Education}{En segunda revisión}
+  \pub{I. Boada, C. Constans, A. Batlle, \textbf{S. Chinchilla}, I. Martin}
+      {From Knowledge to Gameplay: A Traceable AI-Assisted Authoring Framework}
+      {International Journal of Serious Games}{En segunda revisión}
+  \pub{P. Xiberta, J. Conesa, \textbf{S. Chinchilla}, A. Julià, I. Boada}
+      {Interaction-centric design for authoring and managing rich graphical content
+       in online learning}
+      {Education and Information Technologies}{Enviado}
+\end{itemize}
+
+\mainsection{Docencia}
+\entry{Profesor asociado}{02/2024 -- actualidad}{Universitat de Girona}
+  {\begin{itemize}
+     \item \textbf{Síntesis de Imágenes Expresivas} (teoría y prácticas): shaders en Unity.
+     \item \textbf{Multimedia e Interfaces de Usuario} (prácticas): UX, Figma y web.
+     \item \textbf{Ingeniería del Software I} (prácticas): modelado con UML.
+     \item Dirección de Trabajos de Fin de Grado.
+   \end{itemize}}
+
+% ================= COLUMNA LATERAL =================
+\switchcolumn
+\raggedright
+\sidesection{Formación}
+{\small\bfseries Máster en Diseño y Programación de Videojuegos}\par
+{\small\color{lightgray}UOC · 2024--2026}\par
+{\small Nota media: \textbf{9,16}}\par
+{\small 7 de 9 asignaturas con sobresaliente (2 matrículas de honor)}\par\vspace{6pt}
+{\small\bfseries Grado en Diseño y Desarrollo de Videojuegos}\par
+{\small\color{lightgray}UdG · 2019--2023}\par
+{\small Nota media: \textbf{8,98}}\par
+{\small 23 sobresalientes (9 matrículas de honor)}\par
+
+\sidesection{Premios}
+{\small\bfseries Premio Extraordinario de Grado}\par
+{\small Promoción 2022--23, UdG}\par\vspace{4pt}
+{\small\bfseries Premios Talent (3.ª edición)}\par
+{\small Mejor nota de acceso al grado, UdG}\par
+
+\sidesection{Competencias}
+\tag{C++} \tag{C\#} \tag{R} \tag{JavaScript} \tag{HTML/CSS}
+\tag{Unity} \tag{Godot} \tag{Shaders} \tag{Imagen médica}
+\tag{Full-stack} \tag{Game design} \tag{UX/UI} \tag{Figma}
+\tag{UML} \tag{LaTeX} \tag{Claude Code} \tag{Gestión de agentes}\par
+
+\sidesection{Líneas de investigación}
+{\small
+\begin{itemize}
+  \item Entornos gráficos centrados en la interacción
+  \item Juegos serios y gamificación
+  \item Autoría asistida por IA
+  \item Educación y rehabilitación
+\end{itemize}}
+
+\sidesection{Idiomas}
+\skillrow{Catalán}{Nativo}
+\skillrow{Castellano}{Nativo}
+\skillrow{Inglés}{Intermedio}
+\skillrow{Francés}{Básico}
+
+\end{paracol}
+\end{document}
